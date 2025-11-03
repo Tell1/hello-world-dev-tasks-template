@@ -6,6 +6,7 @@ Minimal configuration following KISS principles with type hints and Pydantic val
 
 from pathlib import Path
 
+from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -17,10 +18,11 @@ class Settings(BaseSettings):
     debug: bool = True
     secret_key: str = "django-insecure-dev-key-change-in-production"
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
+    model_config = ConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+    )
 
 
 def get_settings() -> Settings:

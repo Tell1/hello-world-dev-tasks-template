@@ -46,6 +46,9 @@ python_files = ["tests.py", "test_*.py", "*_tests.py"]
 
 [dependency-groups]
 dev = [
+    "django-stubs>=5.2.7",
+    "mypy>=1.18.2",
     "pytest>=8.4.1",
     "pytest-django>=4.11.1",
+    "ruff>=0.14.3",
 ]
